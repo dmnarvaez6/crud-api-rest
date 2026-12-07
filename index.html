@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>CRUD de usuarios - API REST</title>
+
+    <link rel="stylesheet" href="./css/estilos.css">
+
+    <script src="./js/app.js" defer></script>
+</head>
+
+<body>
+
+    <header class="encabezado">
+        <div class="encabezado-contenido">
+            <p class="etiqueta">Programación Web</p>
+            <h1>Directorio de usuarios</h1>
+
+            <p>
+                Aplicación CRUD desarrollada con JavaScript,
+                Fetch API, JSONPlaceholder y manipulación del DOM.
+            </p>
+        </div>
+    </header>
+
+    <main class="contenedor-principal">
+
+        <!-- Mensajes de éxito o error -->
+        <div
+            id="mensaje"
+            class="mensaje oculto"
+            role="alert"
+            aria-live="polite"
+        ></div>
+
+        <!-- Formulario: CREATE y UPDATE -->
+        <section class="panel formulario-panel">
+
+            <div class="titulo-seccion">
+                <div>
+                    <p class="subtitulo">CREATE / UPDATE</p>
+                    <h2 id="tituloFormulario">Registrar usuario</h2>
+                </div>
+
+                <button
+                    id="btnCancelar"
+                    class="boton boton-secundario oculto"
+                    type="button"
+                >
+                    Cancelar edición
+                </button>
+            </div>
+
+            <form id="formUsuario" novalidate>
+
+                <!-- Guarda el ID cuando se edita un usuario -->
+                <input type="hidden" id="idUsuario">
+
+                <div class="form-grid">
+
+                    <div class="campo">
+                        <label for="nombre">Nombre completo</label>
+                        <input
+                            type="text"
+                            id="nombre"
+                            placeholder="Ejemplo: Ana López"
+                            maxlength="80"
+                            required
+                        >
+                        <small id="errorNombre" class="error-campo"></small>
+                    </div>
+
+                    <div class="campo">
+                        <label for="usuario">Nombre de usuario</label>
+                        <input
+                            type="text"
+                            id="usuario"
+                            placeholder="Ejemplo: analopez"
+                            maxlength="30"
+                            required
+                        >
+                        <small id="errorUsuario" class="error-campo"></small>
+                    </div>
+
+                    <div class="campo">
+                        <label for="correo">Correo electrónico</label>
+                        <input
+                            type="email"
+                            id="correo"
+                            placeholder="ana@email.com"
+                            maxlength="100"
+                            required
+                        >
+                        <small id="errorCorreo" class="error-campo"></small>
+                    </div>
+
+                    <div class="campo">
+                        <label for="telefono">Teléfono</label>
+                        <input
+                            type="tel"
+                            id="telefono"
+                            placeholder="0999999999"
+                            maxlength="25"
+                            required
+                        >
+                        <small id="errorTelefono" class="error-campo"></small>
+                    </div>
+
+                    <div class="campo">
+                        <label for="ciudad">Ciudad</label>
+                        <input
+                            type="text"
+                            id="ciudad"
+                            placeholder="Ejemplo: Quito"
+                            maxlength="50"
+                            required
+                        >
+                        <small id="errorCiudad" class="error-campo"></small>
+                    </div>
+
+                    <div class="campo">
+                        <label for="sitioWeb">Sitio web</label>
+                        <input
+                            type="text"
+                            id="sitioWeb"
+                            placeholder="Ejemplo: misitio.com"
+                            maxlength="100"
+                            required
+                        >
+                        <small id="errorSitioWeb" class="error-campo"></small>
+                    </div>
+
+                </div>
+
+                <button
+                    id="btnGuardar"
+                    class="boton boton-primario"
+                    type="submit"
+                >
+                    Crear usuario
+                </button>
+
+            </form>
+        </section>
+
+        <!-- Controles: READ -->
+        <section class="panel controles-panel">
+
+            <div class="titulo-seccion">
+                <div>
+                    <p class="subtitulo">READ</p>
+                    <h2>Usuarios registrados</h2>
+                </div>
+
+                <p id="totalUsuarios" class="contador">
+                    Total: 0 usuarios
+                </p>
+            </div>
+
+            <div class="controles">
+
+                <button
+                    id="btnCargar"
+                    class="boton boton-primario"
+                    type="button"
+                >
+                    Cargar usuarios
+                </button>
+
+                <div class="busqueda">
+                    <label for="buscarId">Buscar por ID</label>
+
+                    <div class="busqueda-controles">
+                        <input
+                            type="number"
+                            id="buscarId"
+                            min="1"
+                            placeholder="Ingrese un ID"
+                        >
+
+                        <button
+                            id="btnBuscar"
+                            class="boton boton-buscar"
+                            type="button"
+                        >
+                            Buscar
+                        </button>
+                    </div>
+                </div>
+
+                <button
+                    id="btnMostrarTodos"
+                    class="boton boton-secundario"
+                    type="button"
+                >
+                    Mostrar todos
+                </button>
+
+                <button
+                    id="btnLimpiar"
+                    class="boton boton-secundario"
+                    type="button"
+                >
+                    Limpiar
+                </button>
+
+            </div>
+        </section>
+
+        <!-- Los usuarios se insertan dinámicamente aquí -->
+        <section
+            id="usuarios"
+            class="usuarios-grid"
+            aria-live="polite"
+        ></section>
+
+    </main>
+
+    <footer class="pie-pagina">
+        <p>
+            Laboratorio de Programación Web · API REST · Fetch · DOM
+        </p>
+    </footer>
+
+</body>
+</html>
